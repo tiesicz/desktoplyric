@@ -15,8 +15,6 @@ Windows 10 and 11 · free · updates itself
 
 </div>
 
-> **Note:** The app's interface is currently in German only.
-
 ## Features
 
 - **Three views:** cover flow you scroll with the mouse wheel, a spinning record with your songs around it, or the cover with lyrics next to it.
@@ -26,6 +24,7 @@ Windows 10 and 11 · free · updates itself
 - **Music video as your background**, or the cover, a gradient, or your own image or video.
 - **Desktop mode or fullscreen**, on whichever monitor you choose.
 - **Works without a login:** shows whatever is playing in Windows (Spotify, browser, other players). Connect Spotify to add playlists, queue and search.
+- **English and German**, switchable in the settings.
 - **Moon button:** hides all other windows until you want them back.
 
 | Cover flow | Circle | Settings |

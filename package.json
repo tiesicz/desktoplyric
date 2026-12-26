@@ -1,0 +1,83 @@
+{
+  "name": "desktoplyric",
+  "productName": "DesktopLyric",
+  "version": "0.4.0",
+  "description": "Now-playing screen for Windows",
+  "main": "./out/main/index.js",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "dist": "electron-vite build && electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "app.desktoplyric",
+    "productName": "DesktopLyric",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/smtc.ps1",
+        "to": "smtc.ps1"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/koffi/**/*"
+    ],
+    "icon": "build/icon.png",
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "DesktopLyric",
+      "artifactName": "DesktopLyric-Setup.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "tiesicz",
+      "repo": "desktoplyric",
+      "releaseType": "release"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "koffi": "^3.5.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^5.1.1",
+    "@types/node": "^20.19.43",
+    "electron": "^41.7.1",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^3.1.0",
+    "node-vibrant": "^4.0.4",
+    "svelte": "^5.60.2",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  },
+  "allowScripts": {
+    "electron@41.7.1": true,
+    "esbuild@0.25.12": true,
+    "koffi@3.5.0": true,
+    "electron-winstaller": false
+  },
+  "overrides": {
+    "extract-zip": {
+      "yauzl": "^3.2.0"
+    }
+  }
+}
